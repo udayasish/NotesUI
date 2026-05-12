@@ -1,53 +1,50 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
+export type ThemeName = "light" | "dark";
 
-import { Platform } from 'react-native';
-
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
-
-export const Colors = {
-  light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
-  },
-  dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
-  },
+export type Theme = {
+  background: string;
+  surface: string;
+  card: string;
+  cardBorder: string;
+  text: string;
+  subtext: string;
+  muted: string;
+  accent: string;
+  searchBg: string;
+  divider: string;
+  switchTrackOff: string;
+  switchTrackOn: string;
+  switchThumb: string;
 };
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
+export const themes: Record<ThemeName, Theme> = {
+  light: {
+    background: "#FFFFFF",
+    surface: "#F7F7F8",
+    card: "#FFFFFF",
+    cardBorder: "rgba(0, 0, 0, 0.08)",
+    text: "#0A0A0F",
+    subtext: "#5C5C66",
+    muted: "#9A9AA3",
+    accent: "#6C63FF",
+    searchBg: "#F1F1F4",
+    divider: "rgba(0, 0, 0, 0.06)",
+    switchTrackOff: "#D6D6DC",
+    switchTrackOn: "#6C63FF",
+    switchThumb: "#FFFFFF",
   },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
+  dark: {
+    background: "#0E0E12",
+    surface: "#15151B",
+    card: "#1A1A22",
+    cardBorder: "rgba(255, 255, 255, 0.08)",
+    text: "#F5F5F7",
+    subtext: "#B0B0BA",
+    muted: "#7A7A85",
+    accent: "#9D97FF",
+    searchBg: "#1E1E26",
+    divider: "rgba(255, 255, 255, 0.06)",
+    switchTrackOff: "#2C2C36",
+    switchTrackOn: "#6C63FF",
+    switchThumb: "#FFFFFF",
   },
-  web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-  },
-});
+};
